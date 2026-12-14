@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jg9zddfv28-ops.github.io/badometal/sitemap.xml
