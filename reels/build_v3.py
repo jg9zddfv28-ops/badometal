@@ -201,11 +201,10 @@ LOGO_T = D0 + 0.25
 SPARKS.append(Sparks(STAMP_T + 0.05, 540, 960, n=60, seed=3, spd=(700, 1600)))
 SPARKS.append(Sparks(LOGO_T + 0.15, 540, 520, n=90, seed=7, spd=(800, 1900)))
 
-HOOK = ["ÇATI YAPTIRACAKSANIZ", "BUNU İZLEMEDEN", "KARAR VERMEYİN"]
-hs = min(fit_size(h_, "Bold", 940, 150) for h_ in HOOK)
-hook_items = [text_img(HOOK[0], "Bold", hs, CREAM), text_img(HOOK[1], "Bold", hs, CREAM),
-              text_img(HOOK[2], "Bold", int(hs * 1.08), COPPER)]
-hook_tag = pill("ESENYURT · KİREMİT ÇATI PROJEMİZ", 40, DARK + (255,), CREAM + (235,))
+HOOK = ["KİREMİT ÇATI", "PROJEMİZ"]
+hook_items = [text_img(HOOK[0], "Bold", fit_size(HOOK[0], "Bold", 940, 210), CREAM),
+              text_img(HOOK[1], "Bold", fit_size(HOOK[1], "Bold", 940, 250), COPPER, track=4)]
+hook_tag = pill("ESENYURT · İSTANBUL", 46, DARK + (255,), CREAM + (235,))
 STEPS = ["ÇELİK İSKELET", "OSB KAPLAMA", "SU YALITIMI", "MEMBRAN + ÇITA", "KİREMİT DÖŞEME"]
 num_items = [text_img(f"0{i+1}", "Bold", 300, None, shadow=False, stroke=7, stroke_color=COPPER + (255,)) for i in range(5)]
 step_items = [text_img(s, "Bold", fit_size(s, "Bold", 900, 130), CREAM) for s in STEPS]
@@ -238,10 +237,10 @@ def frame(t):
         paste_alpha(cv, LEAK, lx - 750, -500, 0.9 * a)
         y = 300
         for i, it in enumerate(hook_items):
-            reveal(cv, it, centered_x(it), y, t, 0.15 + i * 0.28, 0.55, out_t=B0[0] - 0.2)
-            y += it[0].size[1] - 2 * it[1] + 8
+            reveal(cv, it, centered_x(it), y, t, 0.15 + i * 0.35, 0.6, out_t=B0[0] - 0.2)
+            y += it[0].size[1] - 2 * it[1] - 10
         # underline draw-on
-        p = e_out_expo((t - 1.0) / 0.6) * a
+        p = e_out_expo((t - 0.9) / 0.6) * a
         if p > 0:
             lw = int(560 * p); d = ImageDraw.Draw(cv)
             d.rectangle(((W - lw) // 2, y + 18, (W + lw) // 2, y + 28), fill=COPPER + (int(255 * a),))
