@@ -32,8 +32,9 @@ def process(rgb):
     k = np.maximum(smooth(np.float32(T), 2.6, 3.0), smooth(np.float32(T), 1.9, 2.3) * smooth(ys, 760, 840))
     w = (w * (1 - k) + np.maximum(w, wb) * k) * ymask
     lum = 0.299 * r + 0.587 * g + 0.114 * b
-    dark = np.clip(lum * 0.55, 0, 1) ** 1.15
-    tgt = np.stack([dark * 0.97, dark * 0.99, dark * 1.05], -1)   # slightly cool anthracite
+    # Kling-like anthracite: tile highlights kept, cool blue-grey sheen
+    dark = np.clip((lum - 0.05) * 0.78, 0, 1) ** 1.1
+    tgt = np.clip(np.stack([dark * 0.95 + 0.03, dark * 0.98 + 0.033, dark * 1.05 + 0.04], -1), 0, 1)
     out = f * (1 - w[..., None]) + tgt * w[..., None]
     return (np.clip(out, 0, 1) * 255).astype(np.uint8)
 
